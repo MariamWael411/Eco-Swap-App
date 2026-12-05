@@ -1,4 +1,5 @@
 import 'package:eco_swap_app/core/di/di.dart';
+import 'package:eco_swap_app/core/utils/app_route.dart';
 import 'package:eco_swap_app/features/add_item/ui/cubit/item_cubit.dart';
 import 'package:eco_swap_app/features/add_item/ui/cubit/item_states.dart';
 import 'package:eco_swap_app/features/common/widgets/custom_error_widget.dart';
@@ -55,7 +56,13 @@ class _CustomSentWidgetState extends State<CustomSentWidget> {
                     (request) => request.itemId == item.itemId,
               );
 
-              return CustomSentItem(item: sentItems[index], request: request,);
+              return InkWell(
+                  onTap: () {
+                    Navigator.of(context).pushNamed(
+                        AppRoute.productDetails, arguments: sentItems[index]);
+                  },
+                  child: CustomSentItem(
+                    item: sentItems[index], request: request,));
             },
           );
         } else if (state.itemStates.isError) {

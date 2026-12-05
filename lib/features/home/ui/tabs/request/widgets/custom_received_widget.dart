@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/di/di.dart';
+import '../../../../../../core/utils/app_route.dart';
 import '../../../../../add_item/ui/cubit/item_cubit.dart';
 
 class CustomReceivedWidget extends StatefulWidget {
@@ -52,8 +53,14 @@ class _CustomReceivedWidgetState extends State<CustomReceivedWidget> {
               var request = widget.requests.firstWhere(
                     (request) => request.itemId == item.itemId,
               );
-              return CustomReceivedItem(
-                item: sentItems[index], request: request, isAccept: false,);
+              return InkWell(
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                      AppRoute.productDetails, arguments: sentItems[index]);
+                },
+                child: CustomReceivedItem(
+                  item: sentItems[index], request: request, isAccept: false,),
+              );
             },
           );
         }
