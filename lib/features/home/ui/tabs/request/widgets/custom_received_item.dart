@@ -136,7 +136,7 @@ class _CustomReceivedItemState extends State<CustomReceivedItem> {
                           Text(user.fullName, style: theme.textTheme
                               .displaySmall),
                           Text(
-                            "${language.rejected} ${timeago.format(
+                            "${language.requested} ${timeago.format(
                                 widget.request.createdAt)}",
                             style: theme.textTheme.displayMedium,
                           ),

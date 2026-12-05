@@ -17,9 +17,9 @@ class CustomAnimatedSplashScreen extends StatelessWidget {
     var isDark = context.read<ThemeCubit>().isDark();
     var height = AppConfig.height(context);
     return AnimatedSplashScreen(
-      splash: Lottie.asset(isDark ? AppAssets.splashDark : AppAssets.splash),
+      splash: Lottie.asset(AppAssets.splashAnim),
       backgroundColor: isDark ? AppColors.containerColor : AppColors.greenColor,
-      splashIconSize: height * 0.2,
+      splashIconSize: height * 0.3,
       duration: 3000,
       nextScreen: OnboardingScreen(),
     );
