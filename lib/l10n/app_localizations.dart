@@ -1006,6 +1006,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No items added yet'**
   String get no_item_added_yet;
+
+  /// No description provided for @item_requested_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Item requested successfully'**
+  String get item_requested_successfully;
+
+  /// No description provided for @nearby_items.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Items'**
+  String get nearby_items;
+
+  /// No description provided for @all_items.
+  ///
+  /// In en, this message translates to:
+  /// **'All Items'**
+  String get all_items;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

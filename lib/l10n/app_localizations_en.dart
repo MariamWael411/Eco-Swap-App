@@ -480,4 +480,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no_item_added_yet => 'No items added yet';
+
+  @override
+  String get item_requested_successfully => 'Item requested successfully';
+
+  @override
+  String get nearby_items => 'Nearby Items';
+
+  @override
+  String get all_items => 'All Items';
 }

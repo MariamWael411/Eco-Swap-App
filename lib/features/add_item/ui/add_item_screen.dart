@@ -21,8 +21,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/services/image_servcies.dart';
 import '../../../core/utils/app_config.dart';
-import '../../../core/utils/utils_dialog.dart';
-import '../../../cubit/theme_cubit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../home/ui/tabs/home/model/category.dart';
 import '../../home/ui/tabs/home/widgets/custom_list_view_item.dart';
@@ -56,12 +54,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
         .watch<MyUserCubit>()
         .state;
 
-    UtilsDialog.context = context;
-    UtilsDialog utilsDialog = UtilsDialog();
     Validation.context = context;
     var width = AppConfig.width(context);
     var height = AppConfig.height(context);
-    final isDark = context.read<ThemeCubit>().isDark();
     var theme = Theme.of(context);
     var language = AppLocalizations.of(context)!;
     List<String> conditions = [

@@ -150,7 +150,10 @@
   "no_result_found": "لم يتم العثور على نتائج",
   "no_item_found": "لم يتم العثور على منتجات",
   "try_again": "حاول مرة أخرى",
-  "no_item_added_yet": "لم تقم بإضافة أي منتجات حتى الآن"
+  "no_item_added_yet": "لم تقم بإضافة أي منتجات حتى الآن",
+  "item_requested_successfully": "تم طلب المنتج بنجاح",
+  "nearby_items": "العناصر القريبة منك",
+  "all_items": "كل العناصر"
 
 
 }

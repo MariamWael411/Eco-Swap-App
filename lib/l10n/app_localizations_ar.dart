@@ -481,4 +481,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get no_item_added_yet => 'لم تقم بإضافة أي منتجات حتى الآن';
+
+  @override
+  String get item_requested_successfully => 'تم طلب المنتج بنجاح';
+
+  @override
+  String get nearby_items => 'العناصر القريبة منك';
+
+  @override
+  String get all_items => 'كل العناصر';
 }

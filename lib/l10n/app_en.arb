@@ -150,5 +150,8 @@
   "no_result_found": "No results found",
   "no_item_found": "No items found",
   "try_again": "Try again",
-  "no_item_added_yet": "No items added yet"
+  "no_item_added_yet": "No items added yet",
+  "item_requested_successfully": "Item requested successfully",
+  "nearby_items": "Nearby Items",
+  "all_items": "All Items"
 }
