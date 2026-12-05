@@ -6,15 +6,18 @@ class ItemStates {
   final Resource<List<Item>> itemStates;
   final Position? currentPosition;
   final String? action;
+  final bool isLocationLoading;
 
   ItemStates({
     required this.itemStates,
     this.currentPosition,
     this.action,
+    this.isLocationLoading = true,
   });
 
   ItemStates.initial()
       : itemStates = Resource.initial(),
         currentPosition = null,
-        action = null;
+      action = null,
+      isLocationLoading = true;
 }

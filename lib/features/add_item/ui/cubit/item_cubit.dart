@@ -80,6 +80,7 @@ class ItemCubit extends Cubit<ItemStates> {
           ItemStates(
             itemStates: Resource.success(data: items),
             currentPosition: state.currentPosition,
+            isLocationLoading: state.isLocationLoading,
           ),
         );
       },
@@ -90,6 +91,7 @@ class ItemCubit extends Cubit<ItemStates> {
           ItemStates(
             itemStates: Resource.error(errorMessage: e.toString()),
             currentPosition: state.currentPosition,
+            isLocationLoading: state.isLocationLoading,
           ),
         );
       },
@@ -112,6 +114,7 @@ class ItemCubit extends Cubit<ItemStates> {
           ItemStates(
             itemStates: Resource.success(data: items),
             currentPosition: state.currentPosition,
+            isLocationLoading: state.isLocationLoading,
           ),
         );
       },
@@ -122,6 +125,7 @@ class ItemCubit extends Cubit<ItemStates> {
           ItemStates(
             itemStates: Resource.error(errorMessage: e.toString()),
             currentPosition: state.currentPosition,
+            isLocationLoading: state.isLocationLoading,
           ),
         );
       },
@@ -132,10 +136,14 @@ class ItemCubit extends Cubit<ItemStates> {
     try {
       final position = await _locationService.getCurrentLocation();
 
-      emit(ItemStates(itemStates: state.itemStates, currentPosition: position));
+      emit(ItemStates(itemStates: state.itemStates,
+        currentPosition: position,
+        isLocationLoading: false,));
     } catch (e) {
       debugPrint('GET LOCATION ERROR: $e');
-      emit(ItemStates(itemStates: state.itemStates, currentPosition: null));
+      emit(ItemStates(itemStates: state.itemStates,
+        currentPosition: null,
+        isLocationLoading: false,));
     }
   }
 

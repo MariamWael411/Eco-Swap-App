@@ -109,60 +109,63 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       fontSize: 12,
                     ),
                   ),
-                  CustomOwnerDetailsWidget(
-                    userId: args.userId,
-                    onTap: (telegramUsername) async {
-                      if (user.id == args.userId) return;
+                  Visibility(
+                    visible: user.id != args.userId,
+                    child: CustomOwnerDetailsWidget(
+                      userId: args.userId,
+                      onTap: (telegramUsername) async {
+                        if (user.id == args.userId) return;
 
-                      final request = cubit.getAcceptedRequest(
-                        itemId: args.itemId!,
-                        senderId: user.id,
-                        receiverId: args.userId,
-                      );
-
-                      if (request == null) {
-                        utilsDialog.showMessage(
-                          context: context,
-                          title: language.error,
-                          content: language.request_not_accepted_yet,
-                          posAction: language.ok,
-                          posActions: () {
-                            Navigator.pop(context);
-                          },
-                        );
-                        return;
-                      }
-
-                      if (telegramUsername.isEmpty) {
-                        utilsDialog.showMessage(
-                          context: context,
-                          title: language.error,
-                          content: language.telegram_username_not_available,
-                          posAction: language.ok,
-                          posActions: () {
-                            Navigator.pop(context);
-                          },
-                        );
-                        return;
-                      }
-
-                      final username = telegramUsername
-                          .replaceAll('@', '')
-                          .trim();
-
-                      final telegramUrl = Uri.parse('https://t.me/$username');
-
-                      try {
-                        final result = await launchUrl(
-                          telegramUrl,
-                          mode: LaunchMode.externalApplication,
+                        final request = cubit.getAcceptedRequest(
+                          itemId: args.itemId!,
+                          senderId: user.id,
+                          receiverId: args.userId,
                         );
 
-                        debugPrint('Launch result: $result');
-                      } catch (e) {
-                        debugPrint('Telegram launch error: $e');
-                      }
-                    },
+                        if (request == null) {
+                          utilsDialog.showMessage(
+                            context: context,
+                            title: language.error,
+                            content: language.request_not_accepted_yet,
+                            posAction: language.ok,
+                            posActions: () {
+                              Navigator.pop(context);
+                            },
+                          );
+                          return;
+                        }
+
+                        if (telegramUsername.isEmpty) {
+                          utilsDialog.showMessage(
+                            context: context,
+                            title: language.error,
+                            content: language.telegram_username_not_available,
+                            posAction: language.ok,
+                            posActions: () {
+                              Navigator.pop(context);
+                            },
+                          );
+                          return;
+                        }
+
+                        final username = telegramUsername
+                            .replaceAll('@', '')
+                            .trim();
+
+                        final telegramUrl = Uri.parse('https://t.me/$username');
+
+                        try {
+                          final result = await launchUrl(
+                            telegramUrl,
+                            mode: LaunchMode.externalApplication,
+                          );
+
+                          debugPrint('Launch result: $result');
+                        } catch (e) {
+                          debugPrint('Telegram launch error: $e');
+                        }
+                      },
+                    ),
                   ),
                   CustomSecurityWidget(),
                   SizedBox(height: height * 0.01),
@@ -176,7 +179,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         current.action == 'add_request',
                     listener: (context, state) async {
                       UtilsToast.toastSuccess(
-                          language.success, language.item_added_successfully,
+                          language.success,
+                          language.item_requested_successfully,
                           context);
 
                     },

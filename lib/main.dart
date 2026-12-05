@@ -9,6 +9,7 @@ import 'package:eco_swap_app/features/animated_splash/custom__animated_splash_sc
 import 'package:eco_swap_app/features/edit_item/ui/edit_item_screen.dart';
 import 'package:eco_swap_app/features/edit_profile/ui/edit_profile_screen.dart';
 import 'package:eco_swap_app/features/home/ui/home_screen.dart';
+import 'package:eco_swap_app/features/item_by_location/ui/item_by_location_screen.dart';
 import 'package:eco_swap_app/features/onBoarding/onBoarding_screen.dart';
 import 'package:eco_swap_app/features/product_details/ui/product_details_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -69,7 +70,8 @@ class MyApp extends StatelessWidget {
                   AppRoute.productDetails: (context) => ProductDetailsScreen(),
                   AppRoute.editItem: (context) => EditItemScreen(),
                   AppRoute.animatedSplash: (context) =>
-                      CustomAnimatedSplashScreen()
+                      CustomAnimatedSplashScreen(),
+                  AppRoute.itemLocation: (context) => ItemByLocationScreen()
 
                 },
               );
