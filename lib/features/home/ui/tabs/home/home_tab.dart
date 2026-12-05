@@ -147,8 +147,18 @@ class _HomeTabState extends State<HomeTab> {
                             Text("${data.length} ${language
                                 .items_available_today}",
                               style: theme.textTheme.displayMedium,),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.of(context).pushNamed(
+                                    AppRoute.itemLocation);
+                              },
+                              child: Text(
+                                  language.see_all,
+                                  style: theme.textTheme.headlineLarge),
+                            ),
 
                           ],
+
                         ),
                       ),
                       SliverToBoxAdapter(
@@ -195,7 +205,17 @@ class _HomeTabState extends State<HomeTab> {
 
                   );
                 }
-                else if (state.itemStates.isLoading) {
+                else if (state.itemStates.isError) {
+                  return SliverToBoxAdapter(child: Center(
+                    child: CustomErrorWidget(
+                        text: state.itemStates.errorMessage ?? "", onClick: () {
+                      cubit.getItem();
+                      setState(() {
+
+                      });
+                    }),
+                  ));
+                } else {
                   return Expanded(
                     child: SliverGrid.builder(
                       itemCount: 6,
@@ -211,16 +231,6 @@ class _HomeTabState extends State<HomeTab> {
                           ),
                     ),
                   );
-                } else {
-                  return SliverToBoxAdapter(child: Center(
-                    child: CustomErrorWidget(
-                        text: state.itemStates.errorMessage ?? "", onClick: () {
-                      cubit.getItem();
-                      setState(() {
-
-                      });
-                    }),
-                  ));
                 }
               },
 

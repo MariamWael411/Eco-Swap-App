@@ -250,7 +250,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
                   SizedBox(height: height * 0.01),
                   CustomElevatedButton(
                     onClick: () async {
-                      //todo edit item to firebase
+                      //todo edit item in firebase
 
                       if (_formKry.currentState?.validate() == true) {
                         final position = await locationService
@@ -270,7 +270,7 @@ class _EditItemScreenState extends State<EditItemScreen> {
                           longitude: longitude,
                           userId: user.id,
                           date: DateTime.now(),
-                          imageUrl: imageUrl,
+                          imageUrl: imageUrl.isEmpty ? args.imageUrl : imageUrl,
                         );
                         await cubit.editItem(item);
                         Navigator.of(context).pop();
